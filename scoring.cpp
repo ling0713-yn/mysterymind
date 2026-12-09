@@ -120,7 +120,7 @@ void submitAccusation() {
     calculateScore(suspectCorrect, evidenceCorrect);
 }
 
-// Programmer : LIYIXUAN (26106121)
+// Programmer : LI YIXUAN (26106121)
 // Purpose    : Calculates the total score (out of 100) from the accusation
 //              result and the player's progress, decides the detective
 //              rank and prints the score report.
@@ -183,6 +183,7 @@ void calculateScore(bool suspectCorrect, bool evidenceCorrect) {
     }
     else {
         rank = "Rookie Detective";
+    }
     // print the score report
     cout << "\n========== INVESTIGATION SCORE ==========\n";
     cout << left << setw(30) << "Accusation accuracy"
