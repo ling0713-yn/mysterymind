@@ -1,6 +1,5 @@
 #include "main.hpp"
-
-// Programmer: Member 3 (Statement Analysis and Incident Timeline System)
+#include "analysis.hpp"
 
 void analyzeStatement() {
     int suspectChoice;
@@ -37,15 +36,15 @@ void analyzeStatement() {
     }
 
     cout << "\nRecorded statement:\n";
-    cout << "\"" << suspects[suspectChoice - 1].statement << "\"\n";
+    cout << suspects[suspectChoice - 1].statement << endl;
 
     cout << "\nSelect supporting evidence:\n";
     for (int i = 0; i < EVIDENCE_COUNT; i++) {
-        cout << (i + 1) << ". " << evidence[i].id << " - " << evidence[i].location;
+        cout << i + 1 << ". " << evidence[i].id << " - " << evidence[i].location;
         if (!evidence[i].collected) {
             cout << " [Not collected]";
         }
-        cout << "\n";
+        cout << endl;
     }
     cout << "\nSelect evidence: ";
     evidenceChoice = getChoice();
@@ -62,7 +61,6 @@ void analyzeStatement() {
 
     int detected = -1;
 
-    // CASE 002: THE STOLEN DIAMOND
     if (currentCase == 2) {
         if (suspectChoice == 2 && evidenceChoice == 2) {
             detected = 0;
@@ -74,7 +72,7 @@ void analyzeStatement() {
             cout << "However, Kitchen camera footage contradicts his statement.\n";
         }
     }
-    // CASE 003: THE VANISHING EXAMINATION PAPER
+    
     else if (currentCase == 3) {
         if (suspectChoice == 2 && evidenceChoice == 2) {
             detected = 0;

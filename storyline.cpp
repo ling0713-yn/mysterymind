@@ -1,4 +1,5 @@
 #include "main.hpp"
+#include "storyline.hpp"
 // Programmer: Pee Zhi Ling
 Suspect suspects[SUSPECT_COUNT];
 Evidence evidence[EVIDENCE_COUNT];

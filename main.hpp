@@ -49,27 +49,5 @@ void pauseScreen();
 void mainMenu();
 void investigationMenu();
 
-// Storyline management
-void selectCase();
-void initializeCase(int caseNumber);
-void resetGame();
-void showBriefing();
-
-// Suspect and evidence
-void interviewSuspect();
-void viewSuspects();
-void searchLocation();
-void viewEvidence();
-
-//  Analysis
-void analyzeStatement();
-void showTimeline();
-
-// Scoring and file handling
-void submitAccusation();
-void calculateScore(bool suspectCorrect,bool evidenceCorrect);
-
-void saveGame();
-bool loadGame();
 
 #endif

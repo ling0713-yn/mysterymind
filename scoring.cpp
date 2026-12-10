@@ -1,208 +1,245 @@
 #include "main.hpp"
+#include "scoring.hpp"
+void calculateScore(bool suspectCorrect, bool evidenceCorrect) {
 
-// Member 4 - Accusation, Evaluation and Progress Management System
-// scoring.cpp : submitAccusation(), calculateScore()
+    score = 0;
 
-// Programmer : LI YIXUAN (26106121)
-// Purpose    : Helper for submitAccusation(). Checks whether the chosen
-//              evidence number (1-6) is a valid supporting evidence
-//              for the case that is currently being played.
-// Assumption : Each case has a fixed set of accepted evidence numbers.
-static bool isSupportingEvidence(int number) {
-    if (currentCase == 2) {
-        // Julian: E06 (E02 and E05 are also accepted)
-        return number == 2 || number == 5 || number == 6;
+    int interviewScore = 0;
+    int evidenceScore = 0;
+    int analysisScore = 0;
+
+    for (int i = 0; i < SUSPECT_COUNT; i++) {
+
+        if (interviewed[i]) {
+            interviewScore += 2;
+        }
     }
-    if (currentCase == 3) {
-        // Hafiz: E01 (printer record) or E06 (print spooler log)
-        return number == 1 || number == 6;
+
+    for (int i = 0; i < EVIDENCE_COUNT; i++) {
+
+        if (evidence[i].collected) {
+            evidenceScore += 3;
+        }
     }
-    return false;
+
+    for (int i = 0; i < CONTRADICTION_COUNT; i++) {
+
+        if (contradiction[i]) {
+            analysisScore += 7;
+        }
+    }
+
+    int suspectScore = suspectCorrect ? 40 : 0;
+    int supportingScore = evidenceCorrect ? 20 : 0;
+
+    score = interviewScore
+          + evidenceScore
+          + analysisScore
+          + suspectScore
+          + supportingScore;
+
+    cout << "\n========== INVESTIGATION REPORT ==========\n";
+
+    cout << left << setw(30)
+         << "Suspect interviews:"
+         << interviewScore << "/8\n";
+
+    cout << left << setw(30)
+         << "Evidence collection:"
+         << evidenceScore << "/18\n";
+
+    cout << left << setw(30)
+         << "Statement analysis:"
+         << analysisScore << "/14\n";
+
+    cout << left << setw(30)
+         << "Correct suspect:"
+         << suspectScore << "/40\n";
+
+    cout << left << setw(30)
+         << "Supporting evidence:"
+         << supportingScore << "/20\n";
+
+    cout << "----------------------------------------\n";
+
+    cout << "Final Score: " << score << "/100\n";
+
+    if (score >= 90) {
+        cout << "Rank: Master Detective\n";
+    }
+    else if (score >= 75) {
+        cout << "Rank: Senior Detective\n";
+    }
+    else if (score >= 60) {
+        cout << "Rank: Junior Detective\n";
+    }
+    else {
+        cout << "Rank: Detective Trainee\n";
+    }
 }
 
-// Programmer : LI YIXUAN (26106121)
-// Purpose    : Lets the player accuse a suspect and choose one collected
-//              piece of evidence, checks the answer, shows the result
-//              and then calls calculateScore().
 void submitAccusation() {
-    cout << "\n========== SUBMIT ACCUSATION ==========\n";
 
-    //  Step 1: Let the player choose the suspect 
+    int suspectChoice;
+    int evidenceChoice;
+    int confirm;
+
+    cout << "\n========== FINAL ACCUSATION ==========\n";
+
     cout << "\nWho do you believe is responsible?\n";
+
     for (int i = 0; i < SUSPECT_COUNT; i++) {
-        cout << i + 1 << ". " << suspects[i].name
-             << " (" << suspects[i].occupation << ")" << endl;
+
+        cout << i + 1 << ". "
+             << suspects[i].name << endl;
     }
+
     cout << "0. Return\n";
+
     cout << "\nSelect suspect: ";
-    int suspectChoice = getChoice();
+    suspectChoice = getChoice();
 
     if (suspectChoice == 0) {
         return;
     }
-    if (suspectChoice < 1 || suspectChoice > SUSPECT_COUNT) {
+
+    if (suspectChoice < 1 ||
+        suspectChoice > SUSPECT_COUNT) {
+
         cout << "Invalid suspect selection.\n";
         return;
     }
 
-    // Step 2: the player must own at least one piece of evidence 
-    int collected = 0;
+    cout << "\nSelect your supporting evidence:\n";
+
     for (int i = 0; i < EVIDENCE_COUNT; i++) {
+
         if (evidence[i].collected) {
-            collected++;
+
+            cout << i + 1 << ". "
+                 << evidence[i].id << " - "
+                 << evidence[i].location << endl;
         }
     }
-    if (collected == 0) {
-        cout << "\nYou have not collected any evidence yet.\n";
-        cout << "Search the locations before accusing anyone.\n";
+
+    cout << "0. Cancel accusation\n";
+
+    cout << "\nSelect evidence: ";
+    evidenceChoice = getChoice();
+
+    if (evidenceChoice == 0) {
         return;
     }
 
-    //  Step 3: choose the key supporting evidence 
-    cout << "\nSelect your key supporting evidence:\n";
-    for (int i = 0; i < EVIDENCE_COUNT; i++) {
-        cout << i + 1 << ". " << evidence[i].id
-             << " - " << evidence[i].location;
-        if (!evidence[i].collected) {
-            cout << " [Not collected]";
-        }
-        cout << endl;
-    }
-    cout << "\nSelect evidence: ";
-    int evidenceChoice = getChoice();
+    if (evidenceChoice < 1 ||
+        evidenceChoice > EVIDENCE_COUNT) {
 
-    if (evidenceChoice < 1 || evidenceChoice > EVIDENCE_COUNT) {
         cout << "Invalid evidence selection.\n";
         return;
     }
+
     if (!evidence[evidenceChoice - 1].collected) {
-        cout << "\nYou can only use evidence you have collected.\n";
+
+        cout << "You have not collected this evidence.\n";
         return;
     }
 
-    // Step 4: check the answer 
-    // correctSuspect is stored as 1-4, same as the menu number
-    bool suspectCorrect = (suspectChoice == correctSuspect);
-    // evidence only counts if the suspect is also correct
-    bool evidenceCorrect = suspectCorrect &&
-                           isSupportingEvidence(evidenceChoice);
+    cout << "\nAccused suspect: "
+         << suspects[suspectChoice - 1].name << endl;
 
-    // Step 5: show the result 
-    cout << "\n========================================\n";
-    if (suspectCorrect && evidenceCorrect) {
-        cout << "            CASE SOLVED!\n";
-        cout << "========================================\n";
-        cout << "\nYou found the culprit and the supporting evidence.\n";
+    cout << "Supporting evidence: "
+         << evidence[evidenceChoice - 1].id << endl;
 
-        cout << "\nCase Explanation:\n";
-        if (currentCase == 2) {
-            cout << "Julian's statement contradicts the Kitchen "
-                 << "camera footage.\n";
+    cout << "\n1. Confirm accusation\n";
+    cout << "2. Cancel accusation\n";
+
+    cout << "\nEnter choice: ";
+    confirm = getChoice();
+
+    if (confirm != 1) {
+        cout << "\nAccusation cancelled.\n";
+        return;
+    }
+
+    bool suspectCorrect =
+        (suspectChoice == correctSuspect);
+
+    bool evidenceCorrect = false;
+
+    if (currentCase == 2) {
+
+        if (evidenceChoice == 6) {
+            evidenceCorrect = true;
         }
-        else if (currentCase == 3) {
-            cout << "Hafiz's statement conflicts with the tea kiosk "
-                 << "records and the printer activity.\n";
+
+        else if ((evidenceChoice == 2 ||
+                  evidenceChoice == 5) &&
+                  evidence[5].collected &&
+                  contradiction[1]) {
+
+            evidenceCorrect = true;
         }
     }
+
+    else if (currentCase == 3) {
+if (evidenceChoice == 1 ||
+            evidenceChoice == 6) {
+
+            evidenceCorrect = true;
+        }
+    }
+
+    // Supporting evidence must match the correct suspect.
+    evidenceCorrect = evidenceCorrect && suspectCorrect;
+
+    cout << "\n========================================\n";
+
+    if (suspectCorrect && evidenceCorrect) {
+
+        cout << "          CASE SOLVED!\n";
+        cout << "========================================\n";
+
+        cout << "\nYou identified the intended culprit "
+             << "and supporting evidence.\n";
+    }
+
     else if (suspectCorrect) {
+
         cout << "       INSUFFICIENT EVIDENCE\n";
         cout << "========================================\n";
-        cout << "\nCorrect suspect, but your supporting evidence "
-             << "is not enough.\n";
+
+        cout << "\nCorrect suspect, but your supporting "
+             << "evidence is insufficient.\n";
     }
+
     else {
-        cout << "       INCORRECT ACCUSATION\n";
+
+        cout << "          INCORRECT ACCUSATION\n";
         cout << "========================================\n";
         cout << "\nYour accusation is incorrect.\n";
-        cout << "Review the statements and the evidence.\n";
+        cout << "Review the statements and evidence.\n";
+    }
+
+    if (suspectCorrect && evidenceCorrect) {
+
+        cout << "\nCase Explanation:\n";
+
+        if (currentCase == 2) {
+
+            cout << "Julian's statement contradicts "
+                 << "the Kitchen camera footage.\n";
+
+            cout << "The other evidence provides "
+                 << "additional circumstantial links.\n";
+        }
+
+        else if (currentCase == 3) {
+
+            cout << "Hafiz's statement conflicts "
+                 << "with the tea kiosk records "
+                 << "and printer activity.\n";
+        }
     }
 
     calculateScore(suspectCorrect, evidenceCorrect);
-}
-
-// Programmer : LI YIXUAN (26106121)
-// Purpose    : Calculates the total score (out of 100) from the accusation
-//              result and the player's progress, decides the detective
-//              rank and prints the score report.
-void calculateScore(bool suspectCorrect, bool evidenceCorrect) {
-    // Score table (total 100):
-    //   correct suspect ............ 40
-    //   correct supporting evidence  20
-    //   evidence collected ......... up to 15
-    //   suspects interviewed ....... up to 10
-    //   contradictions found ....... up to 15
-
-    // count how much progress the player made
-    int evidenceCollected = 0;
-    for (int i = 0; i < EVIDENCE_COUNT; i++) {
-      if (evidence[i].collected) {
-            evidenceCollected++;
-        }
-    }
-
-    int suspectsInterviewed = 0;
-    for (int i = 0; i < SUSPECT_COUNT; i++) {
-      if (interviewed[i]) {
-            suspectsInterviewed++;
-        }
-    }
-
-    int contradictionsFound = 0;
-    for (int i = 0; i < CONTRADICTION_COUNT; i++) {
-     if (contradiction[i]) {
-            contradictionsFound++;
-        }
-    }
-
-    // turn the counts into points
-    int accusationPoints = 0;
-   if (suspectCorrect) {
-        accusationPoints += 40;
-    }
-    if (evidenceCorrect) {
-        accusationPoints += 20;
-    }
-    int evidencePoints = evidenceCollected * 15 / EVIDENCE_COUNT;
-    int interviewPoints = suspectsInterviewed * 10 / SUSPECT_COUNT;
-    int contradictionPoints = contradictionsFound * 15 /
-                              CONTRADICTION_COUNT;
-
-    score = accusationPoints + evidencePoints +
-            interviewPoints + contradictionPoints;
-
-    // rank from the total score
-    string rank;
-     if (score >= 90) {
-        rank = "Master Detective";
-    }
-    else if (score >= 70) {
-        rank = "Senior Detective";
-    }
-    else if (score >= 50) {
-        rank = "Junior Detective";
-    }
-    else {
-        rank = "Rookie Detective";
-    }
-    // print the score report
-    cout << "\n========== INVESTIGATION SCORE ==========\n";
-    cout << left << setw(30) << "Accusation accuracy"
-         << setw(4) << accusationPoints << "/ 60" << endl;
-    cout << left << setw(30) << "Evidence collected"
-         << setw(4) << evidencePoints << "/ 15"
-         << "  (" << evidenceCollected << "/" << EVIDENCE_COUNT
-         << ")" << endl;
-    cout << left << setw(30) << "Suspects interviewed"
-         << setw(4) << interviewPoints << "/ 10"
-         << "  (" << suspectsInterviewed << "/" << SUSPECT_COUNT
-         << ")" << endl;
-    cout << left << setw(30) << "Contradictions discovered"
-         << setw(4) << contradictionPoints << "/ 15"
-         << "  (" << contradictionsFound << "/" << CONTRADICTION_COUNT
-         << ")" << endl;
-    cout << string(41, '-') << endl;
-    cout << left << setw(30) << "TOTAL SCORE"
-         << setw(4) << score << "/ 100" << endl;
-    cout << "Rank: " << rank << endl;
-    cout << "\nUse 'Save Investigation' to store your progress.\n";
 }
