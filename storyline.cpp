@@ -2,7 +2,19 @@
 #include "storyline.hpp"
 // Programmer: Pee Zhi Ling
 // Stores case information, initializes selected cases and resets investigation progress.
+Suspect suspects[SUSPECT_COUNT];
+Evidence evidence[EVIDENCE_COUNT];
 
+bool interviewed[SUSPECT_COUNT];
+bool contradiction[CONTRADICTION_COUNT];
+int currentCase = 0;
+int correctSuspect = 0;
+int score = 0;
+
+string caseTitle;
+string caseLocation;
+string caseTime;
+string caseBriefing;
 // Resets collected evidence, interviewed suspects, contradictions and score.
 void resetGame() {
 
