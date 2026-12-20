@@ -1,6 +1,9 @@
 #include "main.hpp"
 #include "viewSuspects.hpp"
-//viewSuspects
+// Programmer: Wan Muhamad Al Amin bin Wan Majid @ Wan Ismail 26100267
+// Displays suspect profiles and handles interactive interview recording.
+
+// Prints a fixed-width table of suspects and their current interview status.
 void viewSuspects() {
 
     cout << "\n========== SUSPECT LIST ==========\n";
@@ -20,7 +23,7 @@ void viewSuspects() {
 
 }
 
-//interviewSuspect
+// Lets the player question a suspect, view their statement, and log the interview once.
 void interviewSuspect() {
     int choice;
 
@@ -49,7 +52,7 @@ void interviewSuspect() {
 
     if (choice >= 1 && choice <= SUSPECT_COUNT) {
 
-        int index = choice - 1;
+        int index = choice - 1; // Convert 1-based menu selection to 0-based index
 
         cout << "\n----------------------------------------\n";
         cout << "Suspect ID: " << suspects[index].id << endl;

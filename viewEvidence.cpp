@@ -1,5 +1,8 @@
 #include "main.hpp"
+// Programmer: Wan Muhamad Al Amin bin Wan Majid @ Wan Ismail 26100267
+// Handles location searches, clue collection, and evidence inventory display.
 
+// Lists searchable locations and marks selected clues as collected.
 void searchLocation() {
     int choice;
 
@@ -63,7 +66,7 @@ void searchLocation() {
     }
 }
 
-
+// Displays all collected evidence items and overall collection progress.
 void viewEvidence() {
     int total = 0;
     cout << "\n========== EVIDENCE INVENTORY ==========\n";
