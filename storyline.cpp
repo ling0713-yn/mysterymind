@@ -1,22 +1,9 @@
 #include "main.hpp"
 #include "storyline.hpp"
 // Programmer: Pee Zhi Ling
-Suspect suspects[SUSPECT_COUNT];
-Evidence evidence[EVIDENCE_COUNT];
+// Stores case information, initializes selected cases and resets investigation progress.
 
-bool interviewed[SUSPECT_COUNT] = {};
-bool contradiction[CONTRADICTION_COUNT] = {};
-
-int currentCase = 0;
-int correctSuspect = 0;
-int score = 0;
-
-string caseTitle;
-string caseLocation;
-string caseTime;
-string caseBriefing;
-
-
+// Resets collected evidence, interviewed suspects, contradictions and score.
 void resetGame() {
 
     score = 0;
@@ -34,7 +21,7 @@ void resetGame() {
     }
 }
 
-
+//Loads the selected case details, suspects, evidence and correct suspect.
 void initializeCase(int caseNumber) {
 
     currentCase = caseNumber;
@@ -225,7 +212,7 @@ void initializeCase(int caseNumber) {
     resetGame();
 }
 
-
+// Displays the case title, location, time and incident description.
 void showBriefing() {
 
     cout << "\n========================================\n";
@@ -239,7 +226,7 @@ void showBriefing() {
     cout << caseBriefing << endl;
 }
 
-
+//Allows the player to select a case to investigate.
 void selectCase() {
 
     int choice;

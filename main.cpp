@@ -1,7 +1,16 @@
 #include "main.hpp"
+#include"storyline.hpp"
+#include "scoring.hpp"
+#include"analysis.hpp"
+#include"searchLocation.hpp"
+#include"viewEvidence.hpp"
+#include"viewSuspects.hpp"
+#include"filehandling.hpp"
+// Programmer: Pee Zhi Ling 26105041
+// Controls the main menu, investigation menu and overall program execution.
 
-// Programmer: Pee Zhi Ling
 
+// Validates numerical input and handles invalid input.
 int getChoice() {
     int choice;
 
@@ -23,13 +32,13 @@ int getChoice() {
     return choice;
 }
 
-
+//waits for the player to press Enter before continuing
 void pauseScreen() {
     cout << "\nPress ENTER to continue...";
     cin.get();
 }
 
-
+// Allows the player to access different investigation features
 void investigationMenu() {
 
     int choice;
@@ -109,7 +118,7 @@ void investigationMenu() {
     } while (choice != 10);
 }
 
-
+// Allows the player to start a new investigation, load progress or exit the game
 void mainMenu() {
 
     int choice;
@@ -168,7 +177,7 @@ void mainMenu() {
 
     } while (choice != 4);
 }
- 
+// Acts as the starting point of the program.
 int main() {
 
     mainMenu();

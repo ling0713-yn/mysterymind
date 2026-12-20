@@ -1,6 +1,6 @@
 #ifndef MAIN_HPP
 #define MAIN_HPP
-
+// Contains common libraries, constants,structures,sharedvariables and main function declarations.
 #include <iostream>
 #include <iomanip>
 #include <string>
