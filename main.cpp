@@ -2,7 +2,6 @@
 #include"storyline.hpp"
 #include "scoring.hpp"
 #include"analysis.hpp"
-#include"searchLocation.hpp"
 #include"viewEvidence.hpp"
 #include"viewSuspects.hpp"
 #include"filehandling.hpp"
