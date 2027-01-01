@@ -1,6 +1,8 @@
 #include "main.hpp"
 #include "storyline.hpp"
 #include "filehandling.hpp"
+// Programmer: Li Yi Xuan 26106121
+// Saves the investigation progress to progress.txt and loads it back.
 
 void saveGame() {
 
