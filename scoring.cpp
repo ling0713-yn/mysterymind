@@ -1,5 +1,7 @@
 #include "main.hpp"
 #include "scoring.hpp"
+// Programmer: Li Yi Xuan 26106121
+// Handles the final accusation and calculates the player's investigation score.
 void calculateScore(bool suspectCorrect, bool evidenceCorrect) {
 
     score = 0;
